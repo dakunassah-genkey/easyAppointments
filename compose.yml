@@ -1,0 +1,57 @@
+services:
+  easyappointments:
+    image: alextselegidis/easyappointments:latest
+    ports:
+      - "9980:80"
+    volumes:
+      - './updates/backend_header.php:/var/www/html/application/views/components/backend_header.php'
+      - './updates/backend_layout.php:/var/www/html/application//views/layouts/backend_layout.php'
+      - './updates/records_booked.php:/var/www/html/application/views/pages/records_booked.php'
+      - './updates/calendar.php:/var/www/html/application/views/pages/calendar.php'
+      - './updates/Records_model.php:/var/www/html/application/models/Records_model.php'
+      - './updates/controller/Records.php:/var/www/html/application/controllers/Records.php'
+      - './updates/general.scss:/var/www/html/assets/css/general.scss'
+      - './updates/1.svg:/var/www/html/assets/img/1.svg'
+      - './updates/2.svg:/var/www/html/assets/img/2.svg'
+      - './updates/records_pending.php:/var/www/html/application/views/pages/records_pending.php'
+      - './updates/controller/Calendar.php:/var/www/html/application/controllers/Calendar.php'
+      - './updates/backend_footer.php:/var/www/html/application/views/components/backend_footer.php'
+      - './updates/app.php:/var/www/html/application/config/app.php'
+    environment:
+      - DB_HOST=mysql
+      - DB_NAME=easyappointments
+      - DB_USER=ea_user
+      - DB_PASS=password
+      - BASE_URL=http://localhost:9980
+      - DEBUG_MODE=TRUE
+      - DB_HOST=mysql
+      - DB_NAME=easyappointments
+      - DB_USERNAME=root
+      - DB_PASSWORD=password
+      - MAIL_PROTOCOL=smtp
+      - MAIL_SMTP_DEBUG=0
+      - MAIL_SMTP_AUTH=1
+      - MAIL_SMTP_HOST=smtp.gmail.com
+      - MAIL_SMTP_USER=djakunassah@gmail.com
+      - MAIL_SMTP_PASS=cyhyicexvkzkcwht
+      - MAIL_SMTP_CRYPTO=tls
+      - MAIL_SMTP_PORT=587
+      - MAIL_FROM_ADDRESS=djakunassah1@gmail.com
+      - MAIL_FROM_NAME=EasyAppointments
+      - MAIL_REPLY_TO_ADDRESS=djakunassah1@gmail.com
+      - APP_VERSION=1.0.0
+    depends_on:
+      - mysql
+
+  mysql:
+    image: 'mysql:8.0'
+    volumes:
+      - './docker/mysql/data:/var/lib/mysql'
+      - './docker/mysql/init:/docker-entrypoint-initdb.d'
+    environment:
+      - MYSQL_ROOT_PASSWORD=password
+      - MYSQL_DATABASE=easyappointments
+      - MYSQL_USER=ea_user
+      - MYSQL_PASSWORD=password
+      
+  
